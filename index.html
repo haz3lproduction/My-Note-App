@@ -1,27 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To-Do List Application</title>
-<link rel="stylesheet" href="style.css">
+    <title>My Notes App</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="container">
-        <div class="todo-app">
-            <h2>To-Do List<img src="images/notebook.png"></h2>
-            <div class="row">
-                <input type="text" id="input-box" placeholder="Enter Your Text Here:">
-                <button onclick="addTask()">ADD</button>
-            </div>
-            <ul id="list-container">
-                <!-- <li class="checked"></li>
-                <li></li> -->
-            </ul>
+
+        <header>
+            <h1>📝 My Notes</h1>
+
+            <input
+                type="text"
+                class="search"
+                id="search"
+                placeholder="Search your notes..."
+            >
+        </header>
+
+        <div class="editor">
+            <h2 id="formTitle">Create a New Note</h2>
+
+            <br>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Enter note title..."
+            >
+
+            <textarea
+                id="noteContent"
+                placeholder="Write your thoughts here..."
+            ></textarea>
+
+            <button class="save-btn" onclick="saveNote()">
+                Save Note
+            </button>
+
+            <button onclick="clearEditor()">
+                Clear
+            </button>
         </div>
+
+        <h2>My Saved Notes</h2>
+
+        <br>
+
+        <div class="notes-grid" id="notesGrid"></div>
+
+        <p class="empty" id="emptyMessage">
+            No notes yet. Create your first note!
+        </p>
+
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
